@@ -18,9 +18,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
 
+      - name: Generate teachable learnsets
+        run: |
+          if [ -f tools/learnset_helpers/make_teachables.py ]; then
+            python3 tools/learnset_helpers/make_teachables.py
+          fi
+
       - name: Compile ROM
         run: |
-          make -j$(nproc)
+          set -o pipefail
+          make -j$(nproc) 2>&1 | tee build.log || {
+            echo "=== ERRO DE COMPILAÇÃO ===" >> $GITHUB_STEP_SUMMARY
+            grep -iE "error:|overflowed" build.log | tail -n 15 >> $GITHUB_STEP_SUMMARY
+            exit 1
+          }
 
       - name: Memory Usage Report (EWRAM / IWRAM / ROM)
         run: |

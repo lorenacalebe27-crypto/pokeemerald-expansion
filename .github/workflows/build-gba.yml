@@ -1,0 +1,37 @@
+name: Build Pokeemerald Expansion GBA
+
+on:
+  push:
+    branches: [ master, main, ultimate-edition ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GBA build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
+
+      - name: Compile ROM
+        run: |
+          make -j$(nproc)
+
+      - name: Memory Usage Report (EWRAM / IWRAM / ROM)
+        run: |
+          echo "=== RELATÓRIO DE MEMÓRIA GBA ===" >> $GITHUB_STEP_SUMMARY
+          arm-none-eabi-size -A pokeemerald.elf | grep -E "ewram|iwram|rom|\.bss|\.sbss|\.data" >> $GITHUB_STEP_SUMMARY || true
+          echo "" >> $GITHUB_STEP_SUMMARY
+          ls -lh pokeemerald.gba >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload GBA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokeemerald-ultimate-gba
+          path: pokeemerald.gba
+          retention-days: 7

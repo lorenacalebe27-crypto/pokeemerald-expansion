@@ -20,9 +20,7 @@ jobs:
 
       - name: Generate teachable learnsets
         run: |
-          if [ -f tools/learnset_helpers/make_teachables.py ]; then
-            python3 tools/learnset_helpers/make_teachables.py
-          fi
+          make teachables
 
       - name: Compile ROM
         run: |

@@ -58,7 +58,7 @@
 #define P_BASE_HP_1_SHEDINJA_HANDLING    FALSE
 
 // Learnset helper toggles
-#define P_LEARNSET_HELPER_TEACHABLE      FALSE
+#define P_LEARNSET_HELPER_TEACHABLE      TRUE
 
 // Flag settings
 #define P_FLAG_FORCE_SHINY               0

@@ -16,13 +16,18 @@ jobs:
       - name: Install GBA build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
+          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3 python3-pip
 
-      - name: Ensure tutor_moves.h exists
+      - name: Ensure learnset headers exist
         run: |
+          mkdir -p src/data/pokemon
           python3 tools/learnset_helpers/make_teachables.py || true
           if [ ! -f src/data/tutor_moves.h ]; then
             echo "const u16 gTutorMoves[] = { MOVE_NONE };" > src/data/tutor_moves.h
+          fi
+          if [ ! -f src/data/pokemon/teachable_learnsets.h ]; then
+            echo "static const u16 sNoneTeachableLearnset[] = { MOVE_UNAVAILABLE };" > src/data/pokemon/teachable_learnsets.h
+            echo "const u16 *const gTeachableLearnsets[NUM_SPECIES] = { [SPECIES_NONE] = sNoneTeachableLearnset };" >> src/data/pokemon/teachable_learnsets.h
           fi
 
       - name: Compile ROM
@@ -36,7 +41,7 @@ jobs:
 
       - name: Memory Usage Report
         run: |
-          echo "=== RELATÓRIO DE MEMORIA GBA ===" >> $GITHUB_STEP_SUMMARY
+          echo "=== RELATORIO DE MEMORIA GBA ===" >> $GITHUB_STEP_SUMMARY
           arm-none-eabi-size -A pokeemerald.elf | grep -E "ewram|iwram|rom|\.bss|\.sbss|\.data" >> $GITHUB_STEP_SUMMARY || true
           ls -lh pokeemerald.gba >> $GITHUB_STEP_SUMMARY
 

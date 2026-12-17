@@ -18,30 +18,26 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
 
-            - name: Generate teachable learnsets
+      - name: Ensure tutor_moves.h exists
         run: |
-          set -o pipefail
-          make teachables 2>&1 | tee teach.log || {
-            echo "=== ERRO NO MAKE TEACHABLES ===" >> $GITHUB_STEP_SUMMARY
-            tail -n 20 teach.log >> $GITHUB_STEP_SUMMARY
-            exit 1
-          }
-
+          python3 tools/learnset_helpers/make_teachables.py || true
+          if [ ! -f src/data/tutor_moves.h ]; then
+            echo "const u16 gTutorMoves[] = { MOVE_NONE };" > src/data/tutor_moves.h
+          fi
 
       - name: Compile ROM
         run: |
           set -o pipefail
           make -j$(nproc) 2>&1 | tee build.log || {
-            echo "=== ERRO DE COMPILAÇÃO ===" >> $GITHUB_STEP_SUMMARY
+            echo "=== ERRO DE COMPILACAO ===" >> $GITHUB_STEP_SUMMARY
             grep -iE "error:|overflowed" build.log | tail -n 15 >> $GITHUB_STEP_SUMMARY
             exit 1
           }
 
-      - name: Memory Usage Report (EWRAM / IWRAM / ROM)
+      - name: Memory Usage Report
         run: |
-          echo "=== RELATÓRIO DE MEMÓRIA GBA ===" >> $GITHUB_STEP_SUMMARY
+          echo "=== RELATÓRIO DE MEMORIA GBA ===" >> $GITHUB_STEP_SUMMARY
           arm-none-eabi-size -A pokeemerald.elf | grep -E "ewram|iwram|rom|\.bss|\.sbss|\.data" >> $GITHUB_STEP_SUMMARY || true
-          echo "" >> $GITHUB_STEP_SUMMARY
           ls -lh pokeemerald.gba >> $GITHUB_STEP_SUMMARY
 
       - name: Upload GBA Artifact

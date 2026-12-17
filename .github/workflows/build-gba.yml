@@ -18,9 +18,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
 
-      - name: Generate teachable learnsets
+            - name: Generate teachable learnsets
         run: |
-          make teachables
+          set -o pipefail
+          make teachables 2>&1 | tee teach.log || {
+            echo "=== ERRO NO MAKE TEACHABLES ===" >> $GITHUB_STEP_SUMMARY
+            tail -n 20 teach.log >> $GITHUB_STEP_SUMMARY
+            exit 1
+          }
+
 
       - name: Compile ROM
         run: |

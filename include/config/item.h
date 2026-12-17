@@ -26,7 +26,7 @@
 #define I_REUSABLE_TMS                  TRUE
 
 // Exp. Share config
-#define I_EXP_SHARE_FLAG                0
+#define I_EXP_SHARE_FLAG                FLAG_UNUSED_0x264
 #define I_EXP_SHARE_ITEM                GEN_LATEST
 
 // Repel/Lure config

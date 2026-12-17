@@ -1,53 +1,62 @@
+
 name: Build Pokeemerald Expansion GBA
 
 on:
   push:
-    branches: [ master, main, ultimate-edition ]
+    branches:
+      - master
+      - main
+      - ultimate-edition
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Compile GBA ROM
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Install GBA build dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev
-
-      - name: Ensure learnset headers exist
-        run: |
-          mkdir -p src/data/pokemon
-          python3 tools/learnset_helpers/make_teachables.py || true
-          if [ ! -f src/data/tutor_moves.h ]; then
-            echo "const u16 gTutorMoves[] = { MOVE_NONE };" > src/data/tutor_moves.h
-          fi
-          if [ ! -f src/data/pokemon/teachable_learnsets.h ]; then
-            echo "static const u16 sNoneTeachableLearnset[] = { MOVE_UNAVAILABLE };" > src/data/pokemon/teachable_learnsets.h
-            echo "const u16 *const gTeachableLearnsets[NUM_SPECIES] = { [SPECIES_NONE] = sNoneTeachableLearnset };" >> src/data/pokemon/teachable_learnsets.h
-          fi
+          sudo apt-get install -y \
+            build-essential \
+            binutils-arm-none-eabi \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            libpng-dev \
+            python3 \
+            git
 
       - name: Compile ROM
         run: |
-          set -o pipefail
-          make -j$(nproc) 2>&1 | tee build.log || {
-            echo "=== ERRO DE COMPILACAO ===" >> $GITHUB_STEP_SUMMARY
-            grep -iE "error:|overflowed" build.log | tail -n 15 >> $GITHUB_STEP_SUMMARY
-            exit 1
-          }
+          set -e
+          make -j"$(nproc)"
+
+      - name: Verify ROM
+        run: |
+          set -e
+          test -s pokeemerald.gba
+          ls -lh pokeemerald.gba
 
       - name: Memory Usage Report
+        if: success()
         run: |
-          echo "=== RELATORIO DE MEMORIA GBA ===" >> $GITHUB_STEP_SUMMARY
-          arm-none-eabi-size -A pokeemerald.elf | grep -E "ewram|iwram|rom|\.bss|\.sbss|\.data" >> $GITHUB_STEP_SUMMARY || true
-          ls -lh pokeemerald.gba >> $GITHUB_STEP_SUMMARY
+          echo "## GBA Memory Usage" >> "$GITHUB_STEP_SUMMARY"
+          arm-none-eabi-size -A pokeemerald.elf \
+            >> "$GITHUB_STEP_SUMMARY" || true
+          ls -lh pokeemerald.gba \
+            >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload GBA Artifact
         uses: actions/upload-artifact@v4
         with:
           name: pokeemerald-ultimate-gba
           path: pokeemerald.gba
+          if-no-files-found: error
           retention-days: 7

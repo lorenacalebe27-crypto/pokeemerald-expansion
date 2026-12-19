@@ -125,12 +125,21 @@ static const u16 sStarterMon[STARTER_MON_COUNT * STARTER_GENERATION_COUNT] =
     SPECIES_SPRIGATITO, SPECIES_FUECOCO, SPECIES_QUAXLY,
 };
 
-static const u8 *const sStarterGenerationNames[STARTER_GENERATION_COUNT] =
+static const u8 sStarterGenerationNames[STARTER_GENERATION_COUNT][20] =
 {
-    _("GEN I - KANTO"), _("GEN II - JOHTO"), _("GEN III - HOENN"),
-    _("GEN IV - SINNOH"), _("GEN V - UNOVA"), _("GEN VI - KALOS"),
-    _("GEN VII - ALOLA"), _("GEN VIII - GALAR"), _("GEN IX - PALDEA"),
+    _("GEN I - KANTO"),
+    _("GEN II - JOHTO"),
+    _("GEN III - HOENN"),
+    _("GEN IV - SINNOH"),
+    _("GEN V - UNOVA"),
+    _("GEN VI - KALOS"),
+    _("GEN VII - ALOLA"),
+    _("GEN VIII - GALAR"),
+    _("GEN IX - PALDEA"),
 };
+
+static const u8 sTextUpDownRegion[] = _("UP/DOWN: REGION");
+static const u8 sTextLeftRightMon[] = _("LEFT/RIGHT: MON");
 
 static const struct BgTemplate sBgTemplates[3] =
 {
@@ -495,9 +504,8 @@ static void PrintStarterGeneration(u8 taskId)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
     AddTextPrinterParameterized(0, FONT_NARROW, sStarterGenerationNames[gTasks[taskId].tStarterGeneration], 0, 1, 0, NULL);
-    AddTextPrinterParameterized(0, FONT_NARROW, _("UP/DOWN: REGION"), 0, 11, 0, NULL);
-    AddTextPrinterParameterized(0, FONT_NARROW, _("LEFT/RIGHT: MON"), 0, 21, 0, NULL);
-    PutWindowTilemap(0);
+    AddTextPrinterParameterized(0, FONT_NARROW, sTextUpDownRegion, 0, 11, 0, NULL);
+AddTextPrinterParameterized(0, FONT_NARROW, sTextLeftRightMon, 0, 21, 0, NULL);
     ScheduleBgCopyTilemapToVram(0);
 }
 
@@ -539,34 +547,7 @@ static void Task_HandleStarterChooseInput(u8 taskId)
         gTasks[taskId].func = Task_MoveStarterChooseCursor;
     }
 }
-        u8 spriteId;
-
-        ClearStarterLabel();
-
-        // Create white circle background
-        spriteId = CreateSprite(&sSpriteTemplate_StarterCircle, sPokeballCoords[selection][0], sPokeballCoords[selection][1], 1);
-        gTasks[taskId].tCircleSpriteId = spriteId;
-
-        // Create Pokémon sprite
-        spriteId = CreatePokemonFrontSprite(GetStarterPokemon(gTasks[taskId].tStarterSelection), sPokeballCoords[selection][0], sPokeballCoords[selection][1]);
-        gSprites[spriteId].affineAnims = &sAffineAnims_StarterPokemon;
-        gSprites[spriteId].callback = SpriteCB_StarterPokemon;
-
-        gTasks[taskId].tPkmnSpriteId = spriteId;
-        gTasks[taskId].func = Task_WaitForStarterSprite;
-    }
-    else if (JOY_NEW(DPAD_LEFT) && selection > 0)
-    {
-        gTasks[taskId].tStarterSelection--;
-        gTasks[taskId].func = Task_MoveStarterChooseCursor;
-    }
-    else if (JOY_NEW(DPAD_RIGHT) && selection < STARTER_MON_COUNT - 1)
-    {
-        gTasks[taskId].tStarterSelection++;
-        gTasks[taskId].func = Task_MoveStarterChooseCursor;
-    }
-}
-
+       
 static void Task_WaitForStarterSprite(u8 taskId)
 {
     if (gSprites[gTasks[taskId].tCircleSpriteId].affineAnimEnded &&

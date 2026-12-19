@@ -598,8 +598,8 @@ void CB2_InitTitleScreen(void)
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 15 * PLTT_SIZE_4BPP);
 LoadPalette(sTitleScreenZygardePal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 // bg3
-DecompressDataWithHeaderVram(sTitleScreenZygardeGfx, (void *)(BG_CHAR_ADDR(2)));
-DecompressDataWithHeaderVram(sTitleScreenZygardeTilemap, (void *)(BG_SCREEN_ADDR(26)));
+DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
+DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         DecompressDataWithHeaderVram(gTitleScreenCloudsTilemap, (void *)(BG_SCREEN_ADDR(27)));
         ScanlineEffect_Stop();
         ResetTasks();

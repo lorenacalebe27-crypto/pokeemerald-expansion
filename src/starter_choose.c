@@ -25,6 +25,7 @@
 #include "constants/rgb.h"
 
 #define STARTER_MON_COUNT   3
+#define STARTER_GENERATION_COUNT 9
 
 // Position of the sprite of the selected starter Pokémon
 #define STARTER_PKMN_POS_X (DISPLAY_WIDTH / 2)
@@ -43,7 +44,8 @@ static void Task_HandleConfirmStarterInput(u8 taskId);
 static void Task_DeclineStarter(u8 taskId);
 static void Task_MoveStarterChooseCursor(u8 taskId);
 static void Task_CreateStarterLabel(u8 taskId);
-static void CreateStarterPokemonLabel(u8 selection);
+static void CreateStarterPokemonLabel(u8 selection, u8 generation);
+static void PrintStarterGeneration(u8 taskId);
 static u8 CreatePokemonFrontSprite(enum Species species, u8 x, u8 y);
 static void SpriteCB_SelectionHand(struct Sprite *sprite);
 static void SpriteCB_Pokeball(struct Sprite *sprite);
@@ -110,15 +112,24 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
     {8, 4},
 };
 
-#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_TREECKO)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_TORCHIC)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_MUDKIP )
-
-static const u16 sStarterMon[STARTER_MON_COUNT] =
+static const u16 sStarterMon[STARTER_MON_COUNT * STARTER_GENERATION_COUNT] =
 {
-    GRASS_STARTER,
-    FIRE_STARTER,
-    WATER_STARTER,
+    SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE,
+    SPECIES_CHIKORITA, SPECIES_CYNDAQUIL, SPECIES_TOTODILE,
+    SPECIES_TREECKO, SPECIES_TORCHIC, SPECIES_MUDKIP,
+    SPECIES_TURTWIG, SPECIES_CHIMCHAR, SPECIES_PIPLUP,
+    SPECIES_SNIVY, SPECIES_TEPIG, SPECIES_OSHAWOTT,
+    SPECIES_CHESPIN, SPECIES_FENNEKIN, SPECIES_FROAKIE,
+    SPECIES_ROWLET, SPECIES_LITTEN, SPECIES_POPPLIO,
+    SPECIES_GROOKEY, SPECIES_SCORBUNNY, SPECIES_SOBBLE,
+    SPECIES_SPRIGATITO, SPECIES_FUECOCO, SPECIES_QUAXLY,
+};
+
+static const u8 *const sStarterGenerationNames[STARTER_GENERATION_COUNT] =
+{
+    _("GEN I - KANTO"), _("GEN II - JOHTO"), _("GEN III - HOENN"),
+    _("GEN IV - SINNOH"), _("GEN V - UNOVA"), _("GEN VI - KALOS"),
+    _("GEN VII - ALOLA"), _("GEN VIII - GALAR"), _("GEN IX - PALDEA"),
 };
 
 static const struct BgTemplate sBgTemplates[3] =
@@ -349,7 +360,7 @@ static const struct SpriteTemplate sSpriteTemplate_StarterCircle =
 // .text
 u16 GetStarterPokemon(u16 chosenStarterId)
 {
-    if (chosenStarterId > STARTER_MON_COUNT)
+    if (chosenStarterId >= STARTER_MON_COUNT * STARTER_GENERATION_COUNT)
         chosenStarterId = 0;
     return sStarterMon[chosenStarterId];
 }
@@ -365,6 +376,7 @@ static void VblankCB_StarterChoose(void)
 #define tStarterSelection   data[0]
 #define tPkmnSpriteId       data[1]
 #define tCircleSpriteId     data[2]
+#define tStarterGeneration  data[3]
 
 // Data for sSpriteTemplate_Pokeball
 #define sTaskId data[0]
@@ -440,6 +452,7 @@ void CB2_ChooseStarter(void)
 
     taskId = CreateTask(Task_StarterChoose, 0);
     gTasks[taskId].tStarterSelection = 1;
+    gTasks[taskId].tStarterGeneration = 0;
 
     // Create hand sprite
     spriteId = CreateSprite(&sSpriteTemplate_Hand, 120, 56, 2);
@@ -472,20 +485,60 @@ static void CB2_StarterChoose(void)
 
 static void Task_StarterChoose(u8 taskId)
 {
-    CreateStarterPokemonLabel(gTasks[taskId].tStarterSelection);
     DrawStdFrameWithCustomTileAndPalette(0, FALSE, 0x2A8, 0xD);
-    AddTextPrinterParameterized(0, FONT_NORMAL, gText_BirchInTrouble, 0, 1, 0, NULL);
+    PrintStarterGeneration(taskId);
+    CreateStarterPokemonLabel(gTasks[taskId].tStarterSelection, gTasks[taskId].tStarterGeneration);
+    gTasks[taskId].func = Task_HandleStarterChooseInput;
+}
+
+static void PrintStarterGeneration(u8 taskId)
+{
+    FillWindowPixelBuffer(0, PIXEL_FILL(1));
+    AddTextPrinterParameterized(0, FONT_NARROW, sStarterGenerationNames[gTasks[taskId].tStarterGeneration], 0, 1, 0, NULL);
+    AddTextPrinterParameterized(0, FONT_NARROW, _("UP/DOWN: REGION"), 0, 11, 0, NULL);
+    AddTextPrinterParameterized(0, FONT_NARROW, _("LEFT/RIGHT: MON"), 0, 21, 0, NULL);
     PutWindowTilemap(0);
     ScheduleBgCopyTilemapToVram(0);
-    gTasks[taskId].func = Task_HandleStarterChooseInput;
 }
 
 static void Task_HandleStarterChooseInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tStarterSelection;
+    u16 starterId = gTasks[taskId].tStarterGeneration * STARTER_MON_COUNT + selection;
 
     if (JOY_NEW(A_BUTTON))
     {
+        u8 spriteId;
+        ClearStarterLabel();
+        spriteId = CreateSprite(&sSpriteTemplate_StarterCircle, sPokeballCoords[selection][0], sPokeballCoords[selection][1], 1);
+        gTasks[taskId].tCircleSpriteId = spriteId;
+        spriteId = CreatePokemonFrontSprite(GetStarterPokemon(starterId), sPokeballCoords[selection][0], sPokeballCoords[selection][1]);
+        gSprites[spriteId].affineAnims = &sAffineAnims_StarterPokemon;
+        gSprites[spriteId].callback = SpriteCB_StarterPokemon;
+        gTasks[taskId].tPkmnSpriteId = spriteId;
+        gTasks[taskId].func = Task_WaitForStarterSprite;
+    }
+    else if (JOY_NEW(DPAD_LEFT))
+    {
+        gTasks[taskId].tStarterSelection = (selection + STARTER_MON_COUNT - 1) % STARTER_MON_COUNT;
+        gTasks[taskId].func = Task_MoveStarterChooseCursor;
+    }
+    else if (JOY_NEW(DPAD_RIGHT))
+    {
+        gTasks[taskId].tStarterSelection = (selection + 1) % STARTER_MON_COUNT;
+        gTasks[taskId].func = Task_MoveStarterChooseCursor;
+    }
+    else if (JOY_NEW(DPAD_UP))
+    {
+        gTasks[taskId].tStarterGeneration = (gTasks[taskId].tStarterGeneration + STARTER_GENERATION_COUNT - 1) % STARTER_GENERATION_COUNT;
+        gTasks[taskId].func = Task_MoveStarterChooseCursor;
+    }
+    else if (JOY_NEW(DPAD_DOWN))
+    {
+        gTasks[taskId].tStarterGeneration = (gTasks[taskId].tStarterGeneration + 1) % STARTER_GENERATION_COUNT;
+        gTasks[taskId].func = Task_MoveStarterChooseCursor;
+    }
+}
         u8 spriteId;
 
         ClearStarterLabel();
@@ -526,7 +579,7 @@ static void Task_WaitForStarterSprite(u8 taskId)
 
 static void Task_AskConfirmStarter(u8 taskId)
 {
-    PlayCry_Normal(GetStarterPokemon(gTasks[taskId].tStarterSelection), 0);
+    PlayCry_Normal(GetStarterPokemon(gTasks[taskId].tStarterGeneration * STARTER_MON_COUNT + gTasks[taskId].tStarterSelection), 0);
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
     AddTextPrinterParameterized(0, FONT_NORMAL, gText_ConfirmStarterChoice, 0, 1, 0, NULL);
     ScheduleBgCopyTilemapToVram(0);
@@ -542,7 +595,7 @@ static void Task_HandleConfirmStarterInput(u8 taskId)
     {
     case 0:  // YES
         // Return the starter choice and exit.
-        gSpecialVar_Result = gTasks[taskId].tStarterSelection;
+        gSpecialVar_Result = gTasks[taskId].tStarterGeneration * STARTER_MON_COUNT + gTasks[taskId].tStarterSelection;
         ResetAllPicSprites();
         SetMainCallback2(gMain.savedCallback);
         break;
@@ -566,7 +619,7 @@ static void Task_DeclineStarter(u8 taskId)
     gTasks[taskId].func = Task_StarterChoose;
 }
 
-static void CreateStarterPokemonLabel(u8 selection)
+static void CreateStarterPokemonLabel(u8 selection, u8 generation)
 {
     u8 categoryText[32];
     struct WindowTemplate winTemplate;
@@ -574,7 +627,7 @@ static void CreateStarterPokemonLabel(u8 selection)
     s32 width;
     u8 labelLeft, labelRight, labelTop, labelBottom;
 
-    enum Species species = GetStarterPokemon(selection);
+    enum Species species = GetStarterPokemon(generation * STARTER_MON_COUNT + selection);
     CopyMonCategoryText(species, categoryText);
     speciesName = GetSpeciesName(species);
 
@@ -621,7 +674,8 @@ static void Task_MoveStarterChooseCursor(u8 taskId)
 
 static void Task_CreateStarterLabel(u8 taskId)
 {
-    CreateStarterPokemonLabel(gTasks[taskId].tStarterSelection);
+    PrintStarterGeneration(taskId);
+    CreateStarterPokemonLabel(gTasks[taskId].tStarterSelection, gTasks[taskId].tStarterGeneration);
     gTasks[taskId].func = Task_HandleStarterChooseInput;
 }
 

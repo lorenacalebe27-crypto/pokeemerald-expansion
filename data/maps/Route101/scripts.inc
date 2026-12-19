@@ -18,6 +18,9 @@ Route101_EventScript_HideMapNamePopup::
 
 Route101_EventScript_StartBirchRescue::
 	lockall
+	setvar VAR_CONVERGENCE_STATE, 1
+	msgbox Route101_Text_ConvergenceFirstSignal, MSGBOX_DEFAULT
+	closemessage
 	playbgm MUS_HELP, TRUE
 	msgbox Route101_Text_HelpMe, MSGBOX_DEFAULT
 	closemessage
@@ -226,8 +229,10 @@ Route101_EventScript_BirchsBag::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	special ChooseStarter
+	setvar VAR_CONVERGENCE_STATE, 2
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
-	waitmovement 0
+    waitmovement 0
+	msgbox Route101_Text_ConvergenceBirch, MSGBOX_DEFAULT
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
@@ -279,7 +284,16 @@ Route101_Text_YouSavedMe:
 	.string "Hi, you're {PLAYER}{KUN}!\p"
 	.string "This is not the place to chat, so come\n"
 	.string "by my POKéMON LAB later, okay?$"
+Route101_Text_ConvergenceFirstSignal:
+	.string "For a moment, the air shimmers...\p"
+	.string "A strange green hexagonal light\n"
+	.string "flickers among the tall grass.$"
 
+Route101_Text_ConvergenceBirch:
+	.string "PROF. BIRCH: That's strange...\p"
+	.string "Did you see that green light?\p"
+	.string "For a moment, I felt an energy unlike\n"
+	.string "anything I've ever studied...$"
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If POKéMON get tired, take them to\n"
 	.string "a POKéMON CENTER.\p"

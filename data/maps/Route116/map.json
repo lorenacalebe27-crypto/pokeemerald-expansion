@@ -439,6 +439,15 @@
       "var": "VAR_ROUTE116_STATE",
       "var_value": "1",
       "script": "Route116_EventScript_BrineyTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_NEXUS_RESEARCH_STATE",
+      "var_value": "4",
+      "script": "Route116_EventScript_DevonSensorScan"
     }
   ],
   "bg_events": [

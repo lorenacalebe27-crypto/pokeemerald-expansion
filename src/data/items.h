@@ -14497,8 +14497,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_DevonScope,
-        .iconPalette = gItemIconPalette_DevonScope,
+        .iconPic = gItemIcon_NexusAnalyzer,
+        .iconPalette = gItemIconPalette_NexusAnalyzer,
     },
 
     [ITEM_BASEMENT_KEY] =

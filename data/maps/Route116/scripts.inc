@@ -360,8 +360,6 @@ Route116_EventScript_ConvergencePulse::
     return
 
 Route116_Text_ScoundrelMadeOffWithPeeko:
-
-Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ohhh, what am I to do?\p"
 	.string "We were on our walk, PEEKO and I, when\n"
 	.string "we were jumped by an odd thug…\p"

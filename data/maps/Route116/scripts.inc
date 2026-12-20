@@ -5,12 +5,13 @@ Route116_MapScripts::
 	.byte 0
 
 Route116_OnTransition:
-	call_if_set FLAG_RECOVERED_DEVON_GOODS, Route116_EventScript_SetWandasBoyfriendPos
-	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_NORTH, AbnormalWeather_StartGroudonWeather
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_SOUTH, AbnormalWeather_StartGroudonWeather
-	end
-
+    call_if_set FLAG_RECOVERED_DEVON_GOODS, Route116_EventScript_SetWandasBoyfriendPos
+    call_if_set FLAG_RECOVERED_DEVON_GOODS, Route116_EventScript_TryConvergencePulse
+    call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
+    call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_NORTH, AbnormalWeather_StartGroudonWeather
+    call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_SOUTH, AbnormalWeather_StartGroudonWeather
+    end
+	
 Route116_EventScript_SetWandasBoyfriendPos::
 	setobjectxyperm LOCALID_ROUTE116_WANDAS_BF, 38, 10
 	return
@@ -344,9 +345,21 @@ Route116_EventScript_Devan::
 	end
 
 Route116_EventScript_Johnson::
-	trainerbattle_single TRAINER_JOHNSON, Route116_Text_JohnsonIntro, Route116_Text_JohnsonDefeat
-	msgbox Route116_Text_JohnsonPostBattle, MSGBOX_AUTOCLOSE
-	end
+    trainerbattle_single TRAINER_JOHNSON, Route116_Text_JohnsonIntro, Route116_Text_JohnsonDefeat
+    msgbox Route116_Text_JohnsonPostBattle, MSGBOX_AUTOCLOSE
+
+Route116_EventScript_TryConvergencePulse::
+    goto_if_eq VAR_CONVERGENCE_STATE, 3, Route116_EventScript_ConvergencePulse
+    return
+
+Route116_EventScript_ConvergencePulse::
+    lockall
+    msgbox Route116_Text_ConvergenceSecondSignal, MSGBOX_DEFAULT
+    setvar VAR_CONVERGENCE_STATE, 4
+    releaseall
+    return
+
+Route116_Text_ScoundrelMadeOffWithPeeko:
 
 Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ohhh, what am I to do?\p"
@@ -468,3 +481,10 @@ Route116_Text_TrainerTipsBagHasPockets:
 	.string "No TRAINER can afford to be without\n"
 	.string "a BAG of their own.$"
 
+Route116_Text_ConvergenceSecondSignal:
+    .string "A strange green light flickers near\n"
+    .string "the entrance of RUSTURF TUNNEL...\p"
+    .string "The ground gives off a faint vibration.\n"
+    .string "For a moment, the surrounding POKéMON\l"
+    .string "seem to react to something unseen.\p"
+    .string "The light fades, leaving only silence.$"

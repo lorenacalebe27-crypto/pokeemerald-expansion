@@ -29,7 +29,14 @@ RustboroCity_DevonCorp_2F_EventScript_NexusScientistCheck::
 
 RustboroCity_DevonCorp_2F_EventScript_NexusScannerBriefing::
     msgbox RustboroCity_DevonCorp_2F_Text_NexusScannerBriefing, MSGBOX_DEFAULT
+    giveitem ITEM_NEXUS_ANALYZER, 1
+    goto_if_eq VAR_RESULT, 0, RustboroCity_DevonCorp_2F_EventScript_NexusScannerNoRoom
     setvar VAR_NEXUS_RESEARCH_STATE, 4
+    release
+    end
+
+RustboroCity_DevonCorp_2F_EventScript_NexusScannerNoRoom::
+    msgbox RustboroCity_DevonCorp_2F_Text_NexusScannerNoRoom, MSGBOX_DEFAULT
     release
     end
 
@@ -433,3 +440,9 @@ RustboroCity_DevonCorp_2F_Text_NexusScannerComplete:
     .string "Our research team is examining the\n"
     .string "connection between the signal and\n"
     .string "nearby POKéMON.$"
+
+RustboroCity_DevonCorp_2F_Text_NexusScannerNoRoom:
+    .string "You don't have enough room for the\n"
+    .string "NEXUS ANALYZER!\p"
+    .string "Please make some room in your KEY\n"
+    .string "ITEMS pocket and speak to me again.$"

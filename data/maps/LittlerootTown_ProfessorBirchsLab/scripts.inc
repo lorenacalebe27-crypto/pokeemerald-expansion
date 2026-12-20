@@ -517,6 +517,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp::
     end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp::
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_BirchMuseumEvidence
     goto_if_eq VAR_CONVERGENCE_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesis
     goto_if_ge VAR_CONVERGENCE_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesisRepeat
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceFollowUp, MSGBOX_DEFAULT
@@ -533,6 +534,14 @@ LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesisRepeat::
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesisRepeat, MSGBOX_DEFAULT
     release
     end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchMuseumEvidence::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchMuseumEvidence, MSGBOX_DEFAULT
+    setvar VAR_NEXUS_RESEARCH_STATE, 3
+    setvar VAR_CONVERGENCE_STATE, 7
+    release
+    end
+	
 EventScript_RegisterProfBirch::
 	msgbox MatchCall_Text_BirchRegisterCall, MSGBOX_DEFAULT
 	closemessage
@@ -1125,4 +1134,17 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesisRepeat:
     .string "But I need more evidence before I can\n"
     .string "explain what's happening.$"
 
-	
+	LittlerootTown_ProfessorBirchsLab_Text_BirchMuseumEvidence:
+    .string "You've found something at the OCEANIC\n"
+    .string "MUSEUM? Let me see those records!\p"
+    .string "A waveform from the depth machine...\n"
+    .string "And a mineral trace in the sediment.\p"
+    .string "These are two different observations,\n"
+    .string "but both carry the same energy signature.\p"
+    .string "This changes everything. CONVERGENCE\n"
+    .string "is not merely affecting the atmosphere.\p"
+    .string "It may be interacting with the physical\n"
+    .string "environment itself!\p"
+    .string "I'll need to contact other researchers.\n"
+    .string "We must investigate this phenomenon\n"
+    .string "beyond HOENN.$"

@@ -105,16 +105,26 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 @ The starter is technically given prior to this on Route 101 by special ChooseStarter
 @ This is just where the game tells you its yours and lets you nickname it
 LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent::
-	lockall
-	bufferleadmonspeciesname STR_VAR_1
-	message LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon
-	waitmessage
-	playfanfare MUS_OBTAIN_ITEM
-	waitfanfare
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
-	end
+    lockall
+    goto_if_eq VAR_CONVERGENCE_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RecordConvergence
+    goto LittlerootTown_ProfessorBirchsLab_EventScript_ContinueStarterGift
+
+LittlerootTown_ProfessorBirchsLab_EventScript_RecordConvergence::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_ConvergenceDiscovery, MSGBOX_DEFAULT
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_ConvergenceResearchPlan, MSGBOX_DEFAULT
+    setvar VAR_CONVERGENCE_STATE, 3
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_ConvergenceRecorded, MSGBOX_DEFAULT
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ContinueStarterGift::
+    bufferleadmonspeciesname STR_VAR_1
+    message LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon
+    waitmessage
+    playfanfare MUS_OBTAIN_ITEM
+    waitfanfare
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter
+    goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
+    end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
 	setvar VAR_0x8004, 0
@@ -282,9 +292,15 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
-	release
-	end
+    goto_if_eq VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideConvergenceResearch
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
+    release
+    end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AideConvergenceResearch::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_AideConvergenceResearch, MSGBOX_DEFAULT
+    release
+    end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
 	release
@@ -504,24 +520,31 @@ EventScript_RegisterProfBirch::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
-	setvar VAR_BIRCH_LAB_STATE, 5
-	setflag FLAG_ADVENTURE_STARTED
-	setvar VAR_OLDALE_TOWN_STATE, 1
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
-	setvar VAR_LITTLEROOT_TOWN_STATE, 3
-	releaseall
-	end
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
+    call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
+    goto_if_eq VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_ExplainConvergenceResearch
+    goto LittlerootTown_ProfessorBirchsLab_EventScript_ContinuePokedexEvent
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ExplainConvergenceResearch::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_ConvergencePokedexNote, MSGBOX_DEFAULT
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ContinuePokedexEvent::
+    closemessage
+    applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+    waitmovement 0
+    checkplayergender
+    call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
+    call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
+    setvar VAR_BIRCH_LAB_STATE, 5
+    setflag FLAG_ADVENTURE_STARTED
+    setvar VAR_OLDALE_TOWN_STATE, 1
+    setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+    setvar VAR_LITTLEROOT_TOWN_STATE, 3
+    releaseall
+    end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT
@@ -992,3 +1015,44 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ConvergenceDiscovery:
+    .string "PROF. BIRCH: Before we talk about your\n"
+    .string "new partner, I need to understand\l"
+    .string "something.\p"
+    .string "That green light on ROUTE 101... I saw\n"
+    .string "it just as the POKé BALL opened. It\l"
+    .string "was not ordinary light.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ConvergenceResearchPlan:
+    .string "The energy seemed to react to the\n"
+    .string "POKéMON itself. I have studied habitats,\l"
+    .string "migration and unusual behavior, but\l"
+    .string "nothing like this.\p"
+    .string "I will call it CONVERGENCE: a possible\n"
+    .string "meeting point between energies and\l"
+    .string "distant regions. It is only a theory.\p"
+    .string "You were there when it happened. If\n"
+    .string "you see that green light again, come\l"
+    .string "straight to me.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ConvergenceRecorded:
+    .string "PROF. BIRCH: I have entered our first\n"
+    .string "observation in the lab records.\p"
+    .string "This is our first clue in a much larger\n"
+    .string "research project.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_AideConvergenceResearch:
+    .string "The PROF has started a new research\n"
+    .string "project after something unusual\l"
+    .string "happened on ROUTE 101.\p"
+    .string "He calls it CONVERGENCE. He asked me\n"
+    .string "to watch for green light or unusual\l"
+    .string "POKéMON behavior.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ConvergencePokedexNote:
+    .string "PROF. BIRCH: Your POKéDEX can help us\n"
+    .string "compare POKéMON sightings and habitats.\p"
+    .string "If CONVERGENCE links distant regions\n"
+    .string "or species, your records may help us\l"
+    .string "find the pattern.$"

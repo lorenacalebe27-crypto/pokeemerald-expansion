@@ -14,11 +14,12 @@ Route119_EventScript_TryRemoveKecleon::
 	return
 
 Route119_OnTransition:
-	call Common_EventScript_SetupRivalGfxId
-	call Common_EventScript_SetupRivalOnBikeGfxId
-	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
-	special SetRoute119Weather
-	end
+    call Common_EventScript_SetupRivalGfxId
+    call Common_EventScript_SetupRivalOnBikeGfxId
+    call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
+    call_if_eq VAR_WEATHER_INSTITUTE_STATE, 2, Route119_EventScript_TryConvergenceEcho
+    special SetRoute119Weather
+    end
 
 Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
@@ -26,6 +27,17 @@ Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setvar VAR_WEATHER_INSTITUTE_STATE, 2
 	return
 
+	Route119_EventScript_TryConvergenceEcho::
+    goto_if_eq VAR_CONVERGENCE_STATE, 4, Route119_EventScript_ConvergenceEcho
+    return
+
+Route119_EventScript_ConvergenceEcho::
+    lockall
+    msgbox Route119_Text_ConvergenceWeatherEcho, MSGBOX_DEFAULT
+    setvar VAR_CONVERGENCE_STATE, 5
+    releaseall
+    return
+	
 Route119_EventScript_RivalTrigger1::
 	setvar VAR_TEMP_1, 1
 	goto Route119_EventScript_RivalEncounter
@@ -608,3 +620,12 @@ Route119_Text_TrainerTipsDecoration:
 	.string "Pick your favorite items and create\n"
 	.string "your very own SECRET BASE exactly the\l"
 	.string "way you want.$"
+
+Route119_Text_ConvergenceWeatherEcho:
+    .string "A green shimmer appears among the\n"
+    .string "clouds above ROUTE 119...\p"
+    .string "The air seems to distort for an instant.\n"
+    .string "The unusual energy resembles the\l"
+    .string "phenomenon witnessed on ROUTE 101.\p"
+    .string "Could the strange weather and the green\n"
+    .string "light be connected?$"

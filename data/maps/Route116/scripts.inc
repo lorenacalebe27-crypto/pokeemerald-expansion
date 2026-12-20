@@ -359,6 +359,13 @@ Route116_EventScript_ConvergencePulse::
     releaseall
     return
 
+	Route116_EventScript_DevonSensorScan::
+    lockall
+    msgbox Route116_Text_DevonSensorScan, MSGBOX_DEFAULT
+    setvar VAR_NEXUS_RESEARCH_STATE, 5
+    releaseall
+    end
+
 Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ohhh, what am I to do?\p"
 	.string "We were on our walk, PEEKO and I, when\n"

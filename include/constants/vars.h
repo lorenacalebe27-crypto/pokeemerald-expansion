@@ -266,7 +266,7 @@
 #define VAR_ROXANNE_CALL_STEP_COUNTER                    0x40F4
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
-#define VAR_CONVERGENCE_STATE                            0x40F7 // 0=none, 1=first signal, 2=starter emerged, 3=recorded, 4=Route 116 signal, 5=Route 119 signal
+#define VAR_CONVERGENCE_STATE                            0x40F7 // 0=none, 1=first signal, 2=starter emerged, 3=recorded, 4=Route 116 signal, 5=Route 119 signal, 6=Birch hypothesis
 #define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
 #define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var

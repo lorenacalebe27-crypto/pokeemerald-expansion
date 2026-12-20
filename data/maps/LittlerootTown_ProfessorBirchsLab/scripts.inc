@@ -517,6 +517,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp::
     end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp::
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_BirchDevonDataReport
     goto_if_eq VAR_NEXUS_RESEARCH_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_BirchMuseumEvidence
     goto_if_eq VAR_CONVERGENCE_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesis
     goto_if_ge VAR_CONVERGENCE_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesisRepeat
@@ -524,6 +525,12 @@ LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp::
     release
     end
 
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchDevonDataReport::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchDevonDataReport, MSGBOX_DEFAULT
+    setvar VAR_NEXUS_RESEARCH_STATE, 7
+    release
+    end
+	
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesis::
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesis, MSGBOX_DEFAULT
     setvar VAR_CONVERGENCE_STATE, 6
@@ -1151,3 +1158,20 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesisRepeat:
     .string "with the scientist working on a device\n"
     .string "for communicating with POKéMON.\p"
     .string "He may have the equipment we need.$"
+
+    LittlerootTown_ProfessorBirchsLab_Text_BirchDevonDataReport:
+    .string "The DEVON CORPORATION sent me a copy\n"
+    .string "of your analyzer's field data!\p"
+    .string "This is extraordinary. The signal from\n"
+    .string "ROUTE 116 reacts to nearby POKéMON,\n"
+    .string "just as our earlier observations suggested.\p"
+    .string "The MUSEUM samples, the ROUTE 101\n"
+    .string "readings and DEVON's analysis all point\n"
+    .string "toward the same phenomenon.\p"
+    .string "I believe we're beginning to uncover\n"
+    .string "the first real evidence of CONVERGENCE.\p"
+    .string "I'll continue studying these results.\n"
+    .string "We may be dealing with something that\n"
+    .string "could change our understanding of the\n"
+    .string "relationship between POKéMON and their\n"
+    .string "world.$"

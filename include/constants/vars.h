@@ -267,7 +267,7 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_CONVERGENCE_STATE                            0x40F7 // 0=none, 1=first signal, 2=starter emerged, 3=recorded, 4=Route 116 signal, 5=Route 119 signal, 6=Birch hypothesis, 7=Museum evidence reported
-#define VAR_NEXUS_RESEARCH_STATE                         0x40F8 // 0=not started, 1=depth reading, 2=ocean sediment evidence, 3=reported to Birch
+#define VAR_NEXUS_RESEARCH_STATE                         0x40F8 // 0=not started, 1=depth reading, 2=ocean sediment evidence, 3=reported to Birch, 4=Devon scanner received, 5=Route 116 scan recorded, 6=Devon report completed
 #define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var

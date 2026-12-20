@@ -27,7 +27,7 @@ Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setvar VAR_WEATHER_INSTITUTE_STATE, 2
 	return
 
-	Route119_EventScript_TryConvergenceEcho::
+Route119_EventScript_TryConvergenceEcho::
     goto_if_eq VAR_CONVERGENCE_STATE, 4, Route119_EventScript_ConvergenceEcho
     return
 

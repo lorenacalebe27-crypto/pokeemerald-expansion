@@ -500,11 +500,20 @@ LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister::
 	goto_if_unset FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_UNKNOWN_0x380, ProfBirch_EventScript_RatePokedexOrRegister
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, ProfBirch_EventScript_RatePokedexOrRegister
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, ProfBirch_EventScript_RatePokedexOrRegister
-	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp
+msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome, MSGBOX_DEFAULT
+release
+end
 
+LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp::
+    goto_if_eq VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp
+    goto LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
+    end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceFollowUp, MSGBOX_DEFAULT
+    release
+    end
 EventScript_RegisterProfBirch::
 	msgbox MatchCall_Text_BirchRegisterCall, MSGBOX_DEFAULT
 	closemessage
@@ -1056,3 +1065,13 @@ LittlerootTown_ProfessorBirchsLab_Text_ConvergencePokedexNote:
     .string "If CONVERGENCE links distant regions\n"
     .string "or species, your records may help us\l"
     .string "find the pattern.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceFollowUp:
+    .string "PROF. BIRCH: I've reviewed the ROUTE\n"
+    .string "101 readings several times.\p"
+    .string "The POKéDEX records may help us compare\n"
+    .string "species seen in different habitats, but\l"
+    .string "one observation is not proof.\p"
+    .string "For now, keep an eye out for green light\n"
+    .string "or unusual behavior. I'll keep studying\n"
+    .string "the readings here.$"

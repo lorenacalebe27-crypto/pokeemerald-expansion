@@ -14485,6 +14485,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_DevonScope,
     },
 
+    [ITEM_NEXUS_ANALYZER] =
+    {
+        .name = ITEM_NAME("Nexus Analyzer"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A Devon prototype\n"
+            "that detects unusual\n"
+            "Convergence energy."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
     [ITEM_BASEMENT_KEY] =
     {
         .name = ITEM_NAME("Basement Key"),

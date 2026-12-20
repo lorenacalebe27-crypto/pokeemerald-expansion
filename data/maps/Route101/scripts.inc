@@ -229,7 +229,7 @@ Route101_EventScript_BirchsBag::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	special ChooseStarter
-    setvar VAR_STARTER_MON, VAR_RESULT
+    copyvar VAR_STARTER_MON, VAR_RESULT
     setvar VAR_CONVERGENCE_STATE, 2
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
     waitmovement 0

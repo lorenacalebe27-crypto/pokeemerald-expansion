@@ -96,8 +96,19 @@ SlateportCity_OceanicMuseum_1F_EventScript_WaterfallExperiment::
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilDisplay::
-	msgbox SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay, MSGBOX_SIGN
-	end
+    goto_if_eq VAR_CONVERGENCE_STATE, 6, SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilNexus
+    msgbox SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay, MSGBOX_SIGN
+    end
+
+SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilNexus::
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 1, SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilFirstEvidence
+    msgbox SlateportCity_OceanicMuseum_1F_Text_OceanSoilNexusRepeat, MSGBOX_SIGN
+    end
+
+SlateportCity_OceanicMuseum_1F_EventScript_OceanSoilFirstEvidence::
+    msgbox SlateportCity_OceanicMuseum_1F_Text_OceanSoilNexus, MSGBOX_SIGN
+    setvar VAR_NEXUS_RESEARCH_STATE, 2
+    end
 
 SlateportCity_OceanicMuseum_1F_EventScript_BeachSandDisplay::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay, MSGBOX_SIGN
@@ -120,8 +131,19 @@ SlateportCity_OceanicMuseum_1F_EventScript_FossilDisplay::
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_DepthMeasuringMachine::
-	msgbox SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine, MSGBOX_SIGN
-	end
+    goto_if_eq VAR_CONVERGENCE_STATE, 6, SlateportCity_OceanicMuseum_1F_EventScript_DepthMachineNexus
+    msgbox SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine, MSGBOX_SIGN
+    end
+
+SlateportCity_OceanicMuseum_1F_EventScript_DepthMachineNexus::
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 0, SlateportCity_OceanicMuseum_1F_EventScript_DepthMachineFirstReading
+    msgbox SlateportCity_OceanicMuseum_1F_Text_DepthMachineNexusRepeat, MSGBOX_SIGN
+    end
+
+SlateportCity_OceanicMuseum_1F_EventScript_DepthMachineFirstReading::
+    msgbox SlateportCity_OceanicMuseum_1F_Text_DepthMachineNexus, MSGBOX_SIGN
+    setvar VAR_NEXUS_RESEARCH_STATE, 1
+    end
 
 SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron1::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling, MSGBOX_NPC
@@ -376,3 +398,31 @@ SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine:
 	.string "Maybe it's for measuring the depth\n"
 	.string "of something…$"
 
+SlateportCity_OceanicMuseum_1F_Text_DepthMachineNexus:
+    .string "The machine's readings are changing!\p"
+    .string "A strange green waveform appears on\n"
+    .string "the measurement display.\p"
+    .string "The signal resembles the energy\n"
+    .string "recorded by PROF. BIRCH...\p"
+    .string "The machine cannot explain the source,\n"
+    .string "but the reading is definitely real.$"
+
+SlateportCity_OceanicMuseum_1F_Text_DepthMachineNexusRepeat:
+    .string "The machine is operating normally now.\p"
+    .string "The unusual waveform has disappeared,\n"
+    .string "but its reading remains recorded.$"
+
+SlateportCity_OceanicMuseum_1F_Text_OceanSoilNexus:
+    .string "The sediment samples are arranged by\n"
+    .string "their geological age.\p"
+    .string "One sample contains a thin greenish\n"
+    .string "mineral trace unlike the others.\p"
+    .string "It seems to have formed around an\n"
+    .string "unusual concentration of energy.\p"
+    .string "This could be another clue for\n"
+    .string "PROF. BIRCH's investigation.$"
+
+SlateportCity_OceanicMuseum_1F_Text_OceanSoilNexusRepeat:
+    .string "The sediment sample is still here.\p"
+    .string "The unusual mineral trace has already\n"
+    .string "been documented.$"

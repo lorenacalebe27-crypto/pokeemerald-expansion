@@ -35,12 +35,38 @@ Route103_EventScript_RivalMay::
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	waitmovement 0
 	msgbox Route103_Text_MayLetsBattle, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route103_EventScript_StartMayBattleTreecko
-	case 1, Route103_EventScript_StartMayBattleTorchic
-	case 2, Route103_EventScript_StartMayBattleMudkip
-	end
+	    switch VAR_STARTER_MON
+    case 0, Route103_EventScript_StartMayBattleTreecko
+    case 3, Route103_EventScript_StartMayBattleTreecko
+    case 6, Route103_EventScript_StartMayBattleTreecko
+    case 9, Route103_EventScript_StartMayBattleTreecko
+    case 12, Route103_EventScript_StartMayBattleTreecko
+    case 15, Route103_EventScript_StartMayBattleTreecko
+    case 18, Route103_EventScript_StartMayBattleTreecko
+    case 21, Route103_EventScript_StartMayBattleTreecko
+    case 24, Route103_EventScript_StartMayBattleTreecko
 
+    case 1, Route103_EventScript_StartMayBattleTorchic
+    case 4, Route103_EventScript_StartMayBattleTorchic
+    case 7, Route103_EventScript_StartMayBattleTorchic
+    case 10, Route103_EventScript_StartMayBattleTorchic
+    case 13, Route103_EventScript_StartMayBattleTorchic
+    case 16, Route103_EventScript_StartMayBattleTorchic
+    case 19, Route103_EventScript_StartMayBattleTorchic
+    case 22, Route103_EventScript_StartMayBattleTorchic
+    case 25, Route103_EventScript_StartMayBattleTorchic
+
+    case 2, Route103_EventScript_StartMayBattleMudkip
+    case 5, Route103_EventScript_StartMayBattleMudkip
+    case 8, Route103_EventScript_StartMayBattleMudkip
+    case 11, Route103_EventScript_StartMayBattleMudkip
+    case 14, Route103_EventScript_StartMayBattleMudkip
+    case 17, Route103_EventScript_StartMayBattleMudkip
+    case 20, Route103_EventScript_StartMayBattleMudkip
+    case 23, Route103_EventScript_StartMayBattleMudkip
+    case 26, Route103_EventScript_StartMayBattleMudkip
+    end
+	
 Route103_EventScript_RivalBrendan::
 	msgbox Route103_Text_BrendanRoute103Pokemon, MSGBOX_DEFAULT
 	closemessage
@@ -52,12 +78,38 @@ Route103_EventScript_RivalBrendan::
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	waitmovement 0
 	msgbox Route103_Text_BrendanLetsBattle, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route103_EventScript_StartBrendanBattleTreecko
-	case 1, Route103_EventScript_StartBrendanBattleTorchic
-	case 2, Route103_EventScript_StartBrendanBattleMudkip
-	end
+	    switch VAR_STARTER_MON
+    case 0, Route103_EventScript_StartBrendanBattleTreecko
+    case 3, Route103_EventScript_StartBrendanBattleTreecko
+    case 6, Route103_EventScript_StartBrendanBattleTreecko
+    case 9, Route103_EventScript_StartBrendanBattleTreecko
+    case 12, Route103_EventScript_StartBrendanBattleTreecko
+    case 15, Route103_EventScript_StartBrendanBattleTreecko
+    case 18, Route103_EventScript_StartBrendanBattleTreecko
+    case 21, Route103_EventScript_StartBrendanBattleTreecko
+    case 24, Route103_EventScript_StartBrendanBattleTreecko
 
+    case 1, Route103_EventScript_StartBrendanBattleTorchic
+    case 4, Route103_EventScript_StartBrendanBattleTorchic
+    case 7, Route103_EventScript_StartBrendanBattleTorchic
+    case 10, Route103_EventScript_StartBrendanBattleTorchic
+    case 13, Route103_EventScript_StartBrendanBattleTorchic
+    case 16, Route103_EventScript_StartBrendanBattleTorchic
+    case 19, Route103_EventScript_StartBrendanBattleTorchic
+    case 22, Route103_EventScript_StartBrendanBattleTorchic
+    case 25, Route103_EventScript_StartBrendanBattleTorchic
+
+    case 2, Route103_EventScript_StartBrendanBattleMudkip
+    case 5, Route103_EventScript_StartBrendanBattleMudkip
+    case 8, Route103_EventScript_StartBrendanBattleMudkip
+    case 11, Route103_EventScript_StartBrendanBattleMudkip
+    case 14, Route103_EventScript_StartBrendanBattleMudkip
+    case 17, Route103_EventScript_StartBrendanBattleMudkip
+    case 20, Route103_EventScript_StartBrendanBattleMudkip
+    case 23, Route103_EventScript_StartBrendanBattleMudkip
+    case 26, Route103_EventScript_StartBrendanBattleMudkip
+    end
+	
 Route103_EventScript_StartMayBattleTreecko::
 	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TREECKO, Route103_Text_MayDefeated
 	goto Route103_EventScript_AfterMayBattle

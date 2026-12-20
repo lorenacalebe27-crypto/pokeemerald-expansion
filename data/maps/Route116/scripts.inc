@@ -359,7 +359,7 @@ Route116_EventScript_ConvergencePulse::
     releaseall
     return
 
-	Route116_EventScript_DevonSensorScan::
+Route116_EventScript_DevonSensorScan::
     lockall
     msgbox Route116_Text_DevonSensorScan, MSGBOX_DEFAULT
     setvar VAR_NEXUS_RESEARCH_STATE, 5

@@ -11,12 +11,38 @@ RustboroCity_DevonCorp_2F_EventScript_SetFossilReady::
 	return
 
 RustboroCity_DevonCorp_2F_EventScript_TalkToPokemonScientist::
-	lock
-	faceplayer
-	call_if_eq VAR_FOSSIL_RESURRECTION_STATE, 1, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
-	msgbox RustboroCity_DevonCorp_2F_Text_DeviceForTalkingToPokemon, MSGBOX_DEFAULT
-	release
-	end
+    lock
+    faceplayer
+    call_if_eq VAR_FOSSIL_RESURRECTION_STATE, 1, RustboroCity_DevonCorp_2F_EventScript_SetFossilReady
+    goto_if_eq VAR_CONVERGENCE_STATE, 7, RustboroCity_DevonCorp_2F_EventScript_NexusScientistCheck
+    msgbox RustboroCity_DevonCorp_2F_Text_DeviceForTalkingToPokemon, MSGBOX_DEFAULT
+    release
+    end
+
+RustboroCity_DevonCorp_2F_EventScript_NexusScientistCheck::
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 3, RustboroCity_DevonCorp_2F_EventScript_NexusScannerBriefing
+    goto_if_eq VAR_NEXUS_RESEARCH_STATE, 5, RustboroCity_DevonCorp_2F_EventScript_NexusScannerReport
+    goto_if_ge VAR_NEXUS_RESEARCH_STATE, 6, RustboroCity_DevonCorp_2F_EventScript_NexusScannerComplete
+    msgbox RustboroCity_DevonCorp_2F_Text_DeviceForTalkingToPokemon, MSGBOX_DEFAULT
+    release
+    end
+
+RustboroCity_DevonCorp_2F_EventScript_NexusScannerBriefing::
+    msgbox RustboroCity_DevonCorp_2F_Text_NexusScannerBriefing, MSGBOX_DEFAULT
+    setvar VAR_NEXUS_RESEARCH_STATE, 4
+    release
+    end
+
+RustboroCity_DevonCorp_2F_EventScript_NexusScannerReport::
+    msgbox RustboroCity_DevonCorp_2F_Text_NexusScannerReport, MSGBOX_DEFAULT
+    setvar VAR_NEXUS_RESEARCH_STATE, 6
+    release
+    end
+
+RustboroCity_DevonCorp_2F_EventScript_NexusScannerComplete::
+    msgbox RustboroCity_DevonCorp_2F_Text_NexusScannerComplete, MSGBOX_DEFAULT
+    release
+    end
 
 RustboroCity_DevonCorp_2F_EventScript_BallScientist::
 	lock
@@ -380,3 +406,30 @@ RustboroCity_DevonCorp_2F_Text_WhatToWorkOnNext:
 	.string "One couldn't ask for a better\n"
 	.string "environment as an engineer.$"
 
+RustboroCity_DevonCorp_2F_Text_NexusScannerBriefing:
+    .string "Wait... PROF. BIRCH sent you?\p"
+    .string "We've been studying unusual energy\n"
+    .string "readings reported across HOENN.\p"
+    .string "I have a prototype analyzer that may\n"
+    .string "help us identify their source.\p"
+    .string "I'd like you to take part in a field\n"
+    .string "test. Try it near the RUSTURF TUNNEL\n"
+    .string "entrance on ROUTE 116.\p"
+    .string "The device should react if the energy\n"
+    .string "signature is present.$"
+
+RustboroCity_DevonCorp_2F_Text_NexusScannerReport:
+    .string "The analyzer recorded a reading?\p"
+    .string "Excellent! Let me examine the data...\p"
+    .string "This is remarkable. The signal is not\n"
+    .string "simply environmental interference.\p"
+    .string "It appears to respond to nearby\n"
+    .string "POKéMON as well.\p"
+    .string "I'll preserve this data and send a\n"
+    .string "copy to PROF. BIRCH.$"
+
+RustboroCity_DevonCorp_2F_Text_NexusScannerComplete:
+    .string "The field data has been safely stored.\p"
+    .string "Our research team is examining the\n"
+    .string "connection between the signal and\n"
+    .string "nearby POKéMON.$"

@@ -292,8 +292,14 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
+    goto_if_ge VAR_CONVERGENCE_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_AideAdvancedConvergenceResearch
     goto_if_ge VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideConvergenceResearch
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
+    release
+    end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AideAdvancedConvergenceResearch::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_AideAdvancedConvergenceResearch, MSGBOX_DEFAULT
     release
     end
 
@@ -511,7 +517,20 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp::
     end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp::
+    goto_if_eq VAR_CONVERGENCE_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesis
+    goto_if_ge VAR_CONVERGENCE_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesisRepeat
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceFollowUp, MSGBOX_DEFAULT
+    release
+    end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesis::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesis, MSGBOX_DEFAULT
+    setvar VAR_CONVERGENCE_STATE, 6
+    release
+    end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceHypothesisRepeat::
+    msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesisRepeat, MSGBOX_DEFAULT
     release
     end
 EventScript_RegisterProfBirch::
@@ -1075,3 +1094,35 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceFollowUp:
     .string "For now, keep an eye out for green light\n"
     .string "or unusual behavior. I'll keep studying\n"
     .string "the readings here.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_AideAdvancedConvergenceResearch:
+    .string "The PROF has been comparing the strange\n"
+    .string "readings from several ROUTES.\p"
+    .string "He thinks the energy might connect\n"
+    .string "different habitats and POKéMON species.\p"
+    .string "He hasn't proven it yet, but he's more\n"
+    .string "determined than ever to investigate!$"
+	
+LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesis:
+    .string "I've been comparing all three sets of\n"
+    .string "readings: ROUTE 101, ROUTE 116 and\l"
+    .string "ROUTE 119.\p"
+    .string "The signals are not identical, but they\n"
+    .string "share an unusual energy signature.\p"
+    .string "And there's something else... The\n"
+    .string "POKéMON in those areas reacted to it.\p"
+    .string "What if CONVERGENCE is influencing the\n"
+    .string "connection between different habitats\n"
+    .string "and the species that live in them?\p"
+    .string "It's only a hypothesis. We need more\n"
+    .string "observations before drawing conclusions.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BirchConvergenceHypothesisRepeat:
+    .string "I'm still studying the readings from\n"
+    .string "ROUTE 101, ROUTE 116 and ROUTE 119.\p"
+    .string "The possibility that CONVERGENCE links\n"
+    .string "distant habitats is fascinating...\p"
+    .string "But I need more evidence before I can\n"
+    .string "explain what's happening.$"
+
+	

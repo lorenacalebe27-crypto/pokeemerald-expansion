@@ -292,7 +292,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
-    goto_if_eq VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideConvergenceResearch
+    goto_if_ge VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideConvergenceResearch
     msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
     release
     end
@@ -506,7 +506,7 @@ release
 end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CheckConvergenceFollowUp::
-    goto_if_eq VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp
+    goto_if_ge VAR_CONVERGENCE_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_BirchConvergenceFollowUp
     goto LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
     end
 

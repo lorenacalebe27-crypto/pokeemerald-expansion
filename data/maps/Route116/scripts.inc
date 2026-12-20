@@ -486,3 +486,13 @@ Route116_Text_ConvergenceSecondSignal:
     .string "For a moment, the surrounding POKéMON\l"
     .string "seem to react to something unseen.\p"
     .string "The light fades, leaving only silence.$"
+
+Route116_Text_DevonSensorScan:
+    .string "The prototype analyzer begins to\n"
+    .string "vibrate inside your BAG!\p"
+    .string "A green waveform appears on its\n"
+    .string "display, growing stronger near the\n"
+    .string "entrance of RUSTURF TUNNEL.\p"
+    .string "The signal suddenly stabilizes.\p"
+    .string "FIELD DATA RECORDED!\p"
+    .string "The analyzer has stored the reading.$"
